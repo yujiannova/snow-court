@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow Court 雪庭寻异 — Spot the Difference</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(1200px 700px at 50% -10%, #2c5468 0%, #16262e 55%, #0c1a22 100%);
+    color: #f3e6c8;
+    font-family: Georgia, "Times New Roman", serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 12px 8px;
+    user-select: none;
+  }
+  header {
+    width: 1240px;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 2px 4px 8px;
+  }
+  .title { line-height: 1.05; }
+  .title h1 { font-size: 30px; letter-spacing: 1px; color: #ffe9a8; white-space: nowrap; }
+  .title h1 .hanzi { color: #f0a8bc; }
+  .title p { font-size: 13px; color: #bcd4de; font-style: italic; white-space: nowrap; }
+  .hud { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+  .stat { text-align: center; min-width: 74px; }
+  .stat .value { font-size: 27px; font-weight: bold; color: #ffe9a8; line-height: 1; }
+  .stat .label { font-size: 10.5px; letter-spacing: 1.6px; text-transform: uppercase; color: #9fc0cc; margin-top: 3px; }
+  .stat.remaining .value {
+    font-size: 38px; color: #16262e; background: linear-gradient(180deg, #ffe9a8, #f2c14e);
+    border-radius: 50%; width: 56px; height: 56px; line-height: 56px; margin: 0 auto;
+    box-shadow: 0 0 18px rgba(242,193,78,0.55);
+  }
+  #timer.urgent { color: #ff8a70; }
+  #combo { color: #7ee7d8; font-size: 14px; min-width: 86px; text-align: center; font-style: italic; }
+  .controls { display: flex; flex-direction: column; gap: 6px; }
+  .controls .row { display: flex; gap: 6px; }
+  button {
+    font-family: inherit; font-size: 14px; cursor: pointer;
+    color: #f3e6c8; background: rgba(44,84,104,0.65);
+    border: 1.5px solid #c9a45c; border-radius: 999px; padding: 5px 14px;
+  }
+  button:hover:not(:disabled) { background: rgba(74,124,150,0.8); }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button.active { background: #c9a45c; color: #16262e; font-weight: bold; }
+  #timebar { width: 1240px; max-width: 100%; height: 5px; background: rgba(255,255,255,0.14); border-radius: 3px; margin-bottom: 8px; overflow: hidden; }
+  #timebar-fill { height: 100%; background: linear-gradient(90deg, #7ee7d8, #f2c14e); border-radius: 3px; transition: width 0.2s linear; }
+  #court { width: 1240px; max-width: 100%; height: auto; cursor: crosshair; border-radius: 6px; box-shadow: 0 14px 44px rgba(0,0,0,0.55); }
+  footer {
+    width: 1240px; max-width: 100%;
+    display: flex; align-items: baseline; gap: 16px; padding: 8px 4px 0;
+  }
+  #message { font-size: 16.5px; color: #ffe9a8; font-style: italic; }
+  .keys { margin-left: auto; font-size: 12.5px; color: #9fc0cc; white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>Snow Court <span class="hanzi">雪庭寻异</span></h1>
+    <p id="level-name">雪庭初晴 · Dawn Court</p>
+  </div>
+  <div class="hud">
+    <div class="stat remaining">
+      <div class="value" id="remaining">7</div>
+      <div class="label">still hiding</div>
+    </div>
+    <div class="stat">
+      <div class="value" id="found-count">0 / 7 found</div>
+      <div class="label">differences</div>
+    </div>
+    <div class="stat">
+      <div class="value" id="timer">3:00</div>
+      <div class="label">before dusk</div>
+    </div>
+    <div class="stat">
+      <div class="value" id="score">0</div>
+      <div class="label">score</div>
+    </div>
+    <div id="combo"></div>
+    <div class="controls">
+      <div class="row">
+        <button class="level-btn active" type="button">1 · Dawn</button>
+        <button class="level-btn" type="button">2 · Dusk</button>
+        <button class="level-btn" type="button">3 · Moon</button>
+      </div>
+      <div class="row">
+        <button id="hint-btn" type="button">🔔 Hint (3)</button>
+        <button id="restart-btn" type="button">↺ Restart</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div id="timebar"><div id="timebar-fill" style="width:100%"></div></div>
+<canvas id="court" width="1240" height="620"></canvas>
+<footer>
+  <div id="message">Two courtyards, painted twice — almost. Click a difference on either panel.</div>
+  <div class="keys">H hint · R restart · 1–3 court · N next · M mute · wrong click −5s</div>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
